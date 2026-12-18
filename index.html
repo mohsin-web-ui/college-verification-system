@@ -342,6 +342,34 @@ for(let i=0;i<100;i++){
  sky.appendChild(star);
 }
 </script>
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
+import { getAuth }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import { getFirestore }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAkAcV5KXiWBmKzHSP-1XGBAfZgLE2mbEE",
+  authDomain: "imc-strangers.firebaseapp.com",
+  projectId: "imc-strangers",
+  storageBucket: "imc-strangers.firebasestorage.app",
+  messagingSenderId: "1098383353177",
+  appId: "1:1098383353177:web:caa68e18e3928d83f99848",
+  measurementId: "G-4ENS9ZGLD5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.firebaseAuth = auth;
+window.firebaseDB = db;
+
+console.log("IMC STRANGERS Firebase Connected!");
+</script>
 </body>
 </html>
