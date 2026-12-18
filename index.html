@@ -1,283 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IMC STRANGERS</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- min-height:100vh;
- overflow:hidden;
- color:#f8f2ff;
- font-family:'DM Sans',sans-serif;
- background:radial-gradient(ellipse at 50% 35%,#39315e 0%,#201d40 40%,#10152f 78%,#090d20 100%);
+display:block;padding:25px 12px;border:1px dashed #bba8e9;
+ border-radius:16px;background:#ffffff08;cursor:pointer;
 }
-
-.sky{
- position:fixed;
- inset:0;
- overflow:hidden;
- pointer-events:none;
+.upload-icon{font-size:35px;margin-bottom:10px}
+.upload-label{font-size:13px;color:#eee3ff;font-weight:700}
+.upload-hint{font-size:10px;color:#bcb4d3;margin-top:7px}
+#idPhoto{display:none}
+#preview{
+ display:none;max-width:100%;max-height:220px;
+ margin:18px auto 0;border-radius:12px;
 }
-
-/* HALF MOON */
-.moon{
- position:absolute;
- top:10%;
- right:13%;
- width:78px;
- height:78px;
- border-radius:50%;
- background:#f8e9bd;
- box-shadow:0 0 25px #f8e9bd88,0 0 65px #c7b5ff55;
+#message{font-size:11px;color:#f2dca8;line-height:1.7;margin-top:15px}
+.back-button{
+ background:transparent;border-color:#9e8acb;
+ box-shadow:none;color:#ded1fa;margin-top:12px;
 }
-.moon:after{
- content:"";
- position:absolute;
- top:-9px;
- left:25px;
- width:73px;
- height:73px;
- border-radius:50%;
- background:#211d40;
+.warning{
+ font-size:10px;color:#c4b8dc;line-height:1.7;margin-top:17px;
 }
-
-/* STARS */
-.star{
- position:absolute;
- width:2px;
- height:2px;
- background:#fff9e8;
- border-radius:50%;
- box-shadow:0 0 6px #fff;
- animation:twinkle 3s ease-in-out infinite;
-}
-@keyframes twinkle{
- 0%,100%{opacity:.3;transform:scale(.8)}
- 50%{opacity:1;transform:scale(1.5)}
-}
-
-/* SHOOTING STARS */
-.shooting{
- position:absolute;
- width:125px;
- height:2px;
- background:linear-gradient(90deg,transparent,#fff8dc,transparent);
- opacity:0;
- transform:rotate(-28deg);
- animation:shoot 8s ease-in-out infinite;
-}
-.shooting.one{
- top:24%;
- left:8%;
- animation-delay:1s;
-}
-.shooting.two{
- top:45%;
- left:65%;
- animation-delay:5s;
-}
-@keyframes shoot{
- 0%,72%,100%{
-  opacity:0;
-  transform:translate(0,0) rotate(-28deg);
- }
- 75%{opacity:1}
- 88%{
-  opacity:0;
-  transform:translate(160px,75px) rotate(-28deg);
- }
-}
-
-/* HEADER */
-header{
- position:relative;
- z-index:2;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- padding:25px 7%;
-}
-
-.logo{
- font-size:20px;
- letter-spacing:2px;
- font-weight:800;
- color:#fff;
- text-shadow:0 0 15px #c7b4ff66;
- white-space:nowrap;
-}
-
-/* ACTIVE STRANGERS */
-.status{
- display:flex;
- align-items:center;
- gap:10px;
- color:#8ff0b5;
- font-size:15px;
- font-weight:800;
- letter-spacing:.5px;
- padding:10px 15px;
- border:1px solid #70e6a055;
- border-radius:30px;
- background:#153c3155;
- box-shadow:0 0 18px #35c87822;
- white-space:nowrap;
-}
-
-.dot{
- width:11px;
- height:11px;
- flex-shrink:0;
- border-radius:50%;
- background:#70f0a5;
- box-shadow:0 0 9px #70e6a0,0 0 19px #70e6a088;
- animation:pulse 1.5s infinite;
-}
-@keyframes pulse{
- 50%{opacity:.45;transform:scale(.8)}
-}
-
-/* MAIN */
-main{
- position:relative;
- z-index:2;
- min-height:77vh;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:20px;
-}
-
-.tag{
- color:#cbb8f1;
- font-size:10px;
- letter-spacing:4px;
- text-transform:uppercase;
-}
-
-h1{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(48px,10vw,76px);
- line-height:1.05;
- font-weight:600;
- color:#f7efff;
- margin:17px 0 12px;
- text-shadow:0 0 25px #d9c5ff33;
-}
-
-.subtitle{
- max-width:330px;
- color:#c8c0dc;
- font-size:13px;
- line-height:1.9;
-}
-
-/* CAT */
-.cat{
- font-size:65px;
- margin:25px 0 9px;
- filter:drop-shadow(0 0 16px #c7b4ff66);
- animation:float 3s ease-in-out infinite;
-}
-@keyframes float{
- 50%{transform:translateY(-9px)}
-}
-
-.welcome{
- font-family:'Cormorant Garamond',serif;
- font-size:27px;
- color:#f2e6ff;
- font-weight:600;
-}
-
-.small{
- font-size:12px;
- color:#bcb4d3;
- margin-top:8px;
-}
-
-/* GREEN BUTTON */
-button{
- margin-top:30px;
- padding:16px 43px;
- border:1px solid #75e6a5;
- border-radius:40px;
- background:linear-gradient(135deg,#159957,#35c878);
- color:#fff;
- font-size:12px;
- font-weight:800;
- letter-spacing:2px;
- cursor:pointer;
- box-shadow:0 0 22px #35c87855;
- transition:.3s;
-}
-button:hover{
- transform:translateY(-3px);
- background:linear-gradient(135deg,#20ad69,#49dc8a);
- box-shadow:0 0 35px #35c87899;
-}
-button:active{transform:scale(.97)}
-
-.note{
- margin-top:27px;
- font-size:10px;
- letter-spacing:2px;
- color:#a69cbd;
-}
-
-footer{
- position:relative;
-  z-index:2;
- text-align:center;
- padding:15px;
- font-size:10px;
- letter-spacing:1px;
- color:#8e87a8;
-}
-
-/* MOBILE */
 @media(max-width:480px){
- header{
-  padding:22px 5%;
-  gap:7px;
- }
- .logo{
-  font-size:16px;
-  letter-spacing:1px;
- }
- .status{
-  font-size:12px;
-  padding:9px 10px;
-  gap:7px;
- }
- .dot{
-  width:9px;
-  height:9px;
- }
- .moon{
-  right:9%;
-  width:65px;
-  height:65px;
- }
- .moon:after{
-  width:61px;
-  height:61px;
- }
+ header{padding:22px 5%;gap:7px}
+ .logo{font-size:16px;letter-spacing:1px}
+ .status{font-size:12px;padding:9px 10px;gap:7px}
+ .dot{width:9px;height:9px}
+ .moon{right:9%;width:65px;height:65px}
+ .moon:after{width:61px;height:61px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="sky" id="sky">
  <div class="moon"></div>
  <div class="shooting one"></div>
@@ -286,47 +37,65 @@ footer{
 
 <header>
  <div class="logo">IMC STRANGERS ✦</div>
-
- <div class="status">
-  <span class="dot"></span>
-  Active Strangers
- </div>
+ <div class="status"><span class="dot"></span>Active Strangers</div>
 </header>
 
 <main>
+ <section id="homePage">
+  <div class="tag">✦ A LITTLE UNIVERSE OF STRANGERS ✦</div>
+  <h1>Two Strangers.</h1>
+  <p class="subtitle">
+   Under the same moon, two unknown souls
+   might have a thousand stories to share.
+  </p>
+  <div class="cat">🐱</div>
+  <div class="welcome">Hiii, stranger! ♡</div>
+  <div class="small">Someone out there might be waiting to talk to you.</div>
+  <button onclick="openVerification()">START CHATTING</button>
+  <div class="note">ZERO HISTORY · NO PROFILE</div>
+ </section>
 
- <div class="tag">✦ A LITTLE UNIVERSE OF STRANGERS ✦</div>
+ <section id="verifyPage">
+  <div class="verify-card">
+   <div class="tag">✦ ONE SMALL STEP ✦</div>
+   <div class="verify-title">Welcome, stranger ♡</div>
+   <p class="verify-text">
+    Before entering our little universe,
+    we need to check that you're an IMC student.
+   </p>
 
- <h1>Two Strangers.</h1>
+   <label class="upload-area" for="idPhoto">
+    <div class="upload-icon">🪪</div>
+    <div class="upload-label">Upload Student ID Card</div>
+    <div class="upload-hint">Choose a clear photo of your ID card</div>
+   </label>
 
- <p class="subtitle">
- Under the same moon, two unknown souls
- might have a thousand stories to share.
- </p>
+   <input type="file" id="idPhoto" accept="image/*">
+   <img id="preview" alt="Selected ID card preview">
 
- <div class="cat">🐱</div>
+   <button id="submitBtn" onclick="submitForVerification()" style="width:100%">
+    SUBMIT FOR VERIFICATION
+   </button>
 
- <div class="welcome">Hiii, stranger! ♡</div>
+   <div id="message">
+    Verification service is not connected yet.
+   </div>
 
- <div class="small">
- Someone out there might be waiting to talk to you.
- </div>
+   <div class="warning">
+    Your ID card contains personal information.
+    This demo only previews the selected image in your browser.
+    It does not upload or verify the image.
+   </div>
 
- <button onclick="alert('Chat service is not connected yet. ✨')">
- START CHATTING
- </button>
-
- <div class="note">ZERO HISTORY · NO PROFILE</div>
-
+   <button class="back-button" onclick="goBack()">GO BACK</button>
+  </div>
+ </section>
 </main>
 
-<footer>
- Two Strangers · One Connection · Countless Stories
-</footer>
+<footer>Two Strangers · One Connection · Countless Stories</footer>
 
 <script>
 const sky=document.getElementById('sky');
-
 for(let i=0;i<100;i++){
  const star=document.createElement('span');
  star.className='star';
@@ -334,43 +103,101 @@ for(let i=0;i<100;i++){
  star.style.top=Math.random()*100+'%';
  star.style.animationDelay=Math.random()*4+'s';
  star.style.animationDuration=(2+Math.random()*3)+'s';
-
  const size=1+Math.random()*2;
  star.style.width=size+'px';
  star.style.height=size+'px';
-
  sky.appendChild(star);
 }
+
+function openVerification(){
+ document.getElementById('homePage').style.display='none';
+ document.getElementById('verifyPage').style.display='block';
+ window.scrollTo(0,0);
+}
+function goBack(){
+ clearPreview();
+ document.getElementById('verifyPage').style.display='none';
+ document.getElementById('homePage').style.display='block';
+}
+let previewURL=null;
+const photoInput=document.getElementById('idPhoto');
+
+photoInput.addEventListener('change',function(){
+ const file=this.files[0];
+ const message=document.getElementById('message');
+ const preview=document.getElementById('preview');
+
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=null;
+ preview.style.display='none';
+
+ if(!file){
+  message.textContent='No image selected.';
+  return;
+ }
+ if(!file.type.startsWith('image/')){
+  this.value='';
+  message.textContent='Please choose an image file.';
+  return;
+ }
+ if(file.size>5*1024*1024){
+  this.value='';
+  message.textContent='Please choose an image smaller than 5 MB.';
+  return;
+ }
+ previewURL=URL.createObjectURL(file);
+ preview.src=previewURL;
+ preview.style.display='block';
+ message.textContent='Image selected. Verification is not connected yet.';
+});
+
+function submitForVerification(){
+ const file=photoInput.files[0];
+ const message=document.getElementById('message');
+
+ if(!file){
+  message.textContent='Please select your Student ID Card photo first.';
+  return;
+ }
+ message.textContent='Your image is only selected in this demo. No verification or upload has happened yet.';
+}
+
+function clearPreview(){
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=null;
+ photoInput.value='';
+ document.getElementById('preview').removeAttribute('src');
+ document.getElementById('preview').style.display='none';
+ document.getElementById('message').textContent='Verification service is not connected yet.';
+}
 </script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-
 import {
-  getAuth,
-  setPersistence,
-  browserLocalPersistence
+ getAuth,
+ setPersistence,
+ browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-
 import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAkAcV5KXiWBmKzHSP-1XGBAfZgLE2mbEE",
-  authDomain: "imc-strangers.firebaseapp.com",
-  projectId: "imc-strangers",
-  storageBucket: "imc-strangers.firebasestorage.app",
-  messagingSenderId: "1098383353177",
-  appId: "1:1098383353177:web:caa68e18e3928d83f99848",
-  measurementId: "G-4ENS9ZGLD5"
+ apiKey: "AIzaSyAkAcV5KXiWBmKzHSP-1XGBAfZgLE2mbEE",
+ authDomain: "imc-strangers.firebaseapp.com",
+ projectId: "imc-strangers",
+ storageBucket: "imc-strangers.firebasestorage.app",
+ messagingSenderId: "1098383353177",
+ appId: "1:1098383353177:web:caa68e18e3928d83f99848",
+ measurementId: "G-4ENS9ZGLD5"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-await setPersistence(auth, browserLocalPersistence);
-
-window.firebaseAuth = auth;
-window.firebaseDB = db;
+await setPersistence(auth,browserLocalPersistence);
+window.firebaseAuth=auth;
+window.firebaseDB=db;
 
 console.log("IMC STRANGERS Firebase Connected!");
 </script>
