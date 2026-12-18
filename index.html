@@ -343,14 +343,15 @@ for(let i=0;i<100;i++){
 }
 </script>
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
-import { getAuth }
-from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import {
+  getAuth,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
-import { getFirestore }
-from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAkAcV5KXiWBmKzHSP-1XGBAfZgLE2mbEE",
@@ -365,6 +366,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+await setPersistence(auth, browserLocalPersistence);
 
 window.firebaseAuth = auth;
 window.firebaseDB = db;
