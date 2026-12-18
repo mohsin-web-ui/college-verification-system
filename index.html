@@ -1,54 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>College Verification System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Verification System</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      text-align: center;
-      padding: 50px 20px;
-    }
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  text-align: center;
+  padding: 30px 15px;
+}
 
-    h1 {
-      color: #1e40af;
-    }
+.container {
+  background: white;
+  max-width: 450px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #0002;
+}
 
-    p {
-      color: #475569;
-      font-size: 18px;
-    }
+h1 { color: #1e40af; }
 
-    button {
-      background: #1e40af;
-      color: white;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-  </style>
+p { color: #475569; }
+
+input {
+  margin: 20px;
+  max-width: 100%;
+}
+
+button {
+  background: #1e40af;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#preview {
+  max-width: 200px;
+  display: none;
+  margin: 20px auto;
+  border-radius: 8px;
+}
+</style>
 </head>
 
 <body>
-  <h1>College Verification System</h1>
 
-  <p>Welcome to our College Verification Portal.</p>
+<div class="container">
 
-  <h2>Student Verification</h2>
+<h1>College Verification System</h1>
 
-<form>
-  <input type="text" placeholder="Enter Student ID" required>
-  <br><br>
+<p>Welcome to our College Verification Portal.</p>
 
-  <input type="text" placeholder="Enter Student Name" required>
-  <br><br>
+<h2>Photo Verification</h2>
 
-  <button type="submit">Verify Student</button>
-</form>
+<p>Upload Your Photo</p>
+
+<input type="file" id="photo" accept="image/*">
+
+<img id="preview" alt="Photo Preview">
+
+<br>
+
+<button type="button" onclick="verifyPhoto()">
+Verify Photo
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+
+photo.addEventListener("change", function() {
+  message.textContent = "";
+
+  if (this.files.length > 0) {
+    preview.src = URL.createObjectURL(this.files[0]);
+    preview.style.display = "block";
+  }
+});
+
+function verifyPhoto() {
+  if (!photo.files.length) {
+    message.textContent = "Please upload a photo first!";
+    return;
+  }
+
+  message.textContent =
+    "Photo selected successfully! Actual verification is not connected yet.";
+}
+</script>
 
 </body>
 </html>
